@@ -1,0 +1,45 @@
+.fridge-text {
+  display:inline-block;
+  font-family: "Fredoka", sans-serif;
+  font-size:15vmin;
+  font-weight: bold;
+  line-height:1.5;
+  padding:10vmin;
+  text-align:center;
+  text-shadow:.25vmin .5vmin .25vmin rgba(0,0,0,.25);
+}
+
+.fridge-text h1 {
+  font-size:15vmin;
+}
+
+.fridge-text h2 {
+  font-size:10vmin;
+}
+
+.fridge-text span {
+  display:inline-block;
+  position:relative;
+}
+
+.fridge-text .dotted:before {
+  content:"|";
+  font-size:50%;
+  left:50%;
+  position:absolute;
+  top:15%;
+  transform:translate(-50%,0);
+  z-index:-1;
+}
+
+.fridge-text .word {
+  white-space:nowrap;
+}
+
+.fridge-text .word:last-child {
+  display: block;
+}
+
+
+
+/* Freezer Door CSS */
