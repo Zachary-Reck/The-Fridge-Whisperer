@@ -1,0 +1,62 @@
+<%- include("partials/header") %>
+
+<main class="page">
+    <h1>Your Pantry</h1>
+
+    <form action="/pantry" method="GET" class="search-form">
+        <input type="text" name="q" value="<%= q%>" placeholder="Search ingredients..." required>
+        <button type="submit">Search</button>
+    </form>
+
+    <% if(q){ %>
+        <section class="results">
+            <h2>Results for "<%= q %>"</h2>
+
+            <% if(results.length === 0){ %>
+                <p class="empty">No ingredients match "<%= q %>".</p>
+            <% }else{ %>
+                <div class="ingredient-grid">
+                    <% results.forEach( ing => { %>
+                        <div class="ingredient-card" id="ing-<%= ing._id %>">
+                            <img src="<%= ing.imageUrl %>" alt="<%= ing.name %>">
+                            <span><%= ing.name %></span>
+                            <% if(pantryNames.includes(ing.name)){%>
+                                <span class="added">&#x2714; Added </span>
+                            <% }else{ %>
+                                <form action="/pantry" method="POST">
+                                    <input type="hidden" name="name" value="<%= ing.name %>">
+                                    <input type="hidden" name="q" value="<%= q %>">
+                                    <button type="submit">+ Add</button>
+                                </form>
+                            <% } %>
+                        </div>
+                    <% }) %>
+                </div>
+            <% } %>
+        </section>
+    <% } %>
+
+    <section class="pantry-item" id="pantry">
+        <h2>In your pantry (<%= items.length %>)</h2>
+
+        <% if(items.length === 0){ %>
+            <p class="empty">No items in pantry.</p>
+        <% }else{ %>
+            <div class="ingredient-grid">
+                <% items.forEach(item => { %>
+                    <div class="ingredient-card">
+                        <img src="<%= item.imageUrl %>" alt="<%= item.name %>">
+                        <span><%= item.name %></span>
+                        <form action="/pantry/<%= item._id %>/delete" method="POST">
+                            <input type="hidden" name="q" value="<%= q %>">
+                            <button type="submit" class="remove">✕ Remove</button>
+                        </form>
+                    </div>
+                <% }) %>
+            </div>
+            <a href="/cook" class="next-link">See what you can make </a>
+        <% } %>
+    </section>
+</main>
+
+<%- include("partials/footer") %>

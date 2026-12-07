@@ -3,6 +3,10 @@ require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
 const path = require("path");
+const cookieParser = require("cookie-parser");
+const crypto = require("crypto");
+
+const pantryRouter = require("./routes/pantry");
 
 const app = express();
 app.set("view engine", "ejs");
@@ -12,6 +16,31 @@ const PORT = process.env.PORT || 3000;
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use(express.urlencoded({extended: true}));
+
+
+app.use(cookieParser());
+
+app.use((req, res, next) => {
+    let fridgeId = req.cookies.fridgeId;
+    if(!fridgeId){
+        fridgeId = crypto.randomUUID();
+        res.cookie("fridgeId", fridgeId, {
+            maxAge: 1000*60*60*24*365,
+            httpOnly: true,
+            sameSite: "lax"
+        });
+    }
+    req.fridgeId = fridgeId;
+    next();
+});
+
+
+
+
+
+
+
+
 
 mongoose
     .connect(process.env.MONGO_CONNECTION_STRING)
@@ -24,7 +53,7 @@ app.get("/", (req, res)=>{
 
 
 
-
+app.use("/pantry", pantryRouter);
 
 
 app.listen(PORT, () => {
