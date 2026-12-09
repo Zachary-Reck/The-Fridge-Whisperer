@@ -12,13 +12,41 @@
             <span class="badge badge-<%= recipe.source %>"><%= recipe.source %></span>
 
             <h2>Ingredients</h2>
-            <p class="hint">You have <%= haveCount %> of <%= ingredients.length %> in your pantry</p>
+            <p class="hint">You have <%= haveCount %> of <%= ingredients.length %> ingredients in your pantry</p>
             <ul class="ingredient-list">
-                <% ingredients.forEach(ing => { %>
-                    <li class="<%= ing.inPantry ? 'have' : 'need' %>">
-                        <span class="check"><%- ing.inPantry ? '&#10003;' : '&#9675;' %></span>
-                        <% if (ing.measure) { %><strong><%= ing.measure %></strong><% } %>
-                        <%= ing.name %>
+                <% ingredients.forEach((ing, i) => { %>
+                    <li class="<%= ing.inPantry ? 'have' : 'need' %>" id="ing-<%= i %>">
+                        <form action="/recipes/<%= recipe._id %>/ingredients/<%= i %>" method="POST">
+                            <label class="ingredient-check">
+                                <% if (ing.inPantry) { %>
+                                    <input type="checkbox" checked onclick="return false;" tabindex="-1" class="pantry-check" title="In your pantry">
+                                <% } else { %>
+                                    <input type="checkbox" name="checked" <%= ing.checked ? 'checked' : '' %>
+                                        onchange="this.form.submit()">
+                                <% } %>
+                                <span>
+                                    <% if (ing.measure) { %><strong><%= ing.measure %></strong><% } %>
+                                    <%= ing.name %>
+                                </span>
+                            </label>
+
+
+                        </form>
+                        
+
+                        <% if (!ing.inPantry && !ing.checked) { %>
+                            <% if (ing.onList) { %>
+                                <span class="on-list">On your list</span>
+                            <% } else { %>
+                                <form action="/shopping-list" method="POST" class="inline-form">
+                                    <input type="hidden" name="name" value="<%= ing.name %>">
+                                    <input type="hidden" name="measure" value="<%= ing.measure %>">
+                                    <input type="hidden" name="recipeId" value="<%= recipe._id %>">
+                                    <input type="hidden" name="anchor" value="ing-<%= i %>">
+                                    <button type="submit" class="list-button">+ Add to list</button>
+                                </form>
+                            <% } %>
+                        <% } %>
                     </li>
                 <% }) %>
             </ul>
@@ -35,10 +63,14 @@
         <p class="instructions"><%= recipe.notes %></p>
     <% } %>
 
-    <form action="/recipes/<%= recipe._id %>/delete" method="POST"
-        onsubmit="return confirm('Delete this recipe? This can\'t be undone.');" class="inline-form">
-        <button type="submit" class="delete-button">Delete recipe</button>
-    </form>
+    <div class="recipe-actions">
+        <a href="/recipes/<%= recipe._id %>/edit" class="edit-button">Edit recipe</a>
+
+        <form action="/recipes/<%= recipe._id %>/delete" method="POST"
+            onsubmit="return confirm('Delete this recipe? This can\'t be undone.');" class="inline-form">
+            <button type="submit" class="delete-button">Delete recipe</button>
+        </form>
+    </div>
 </main>
 
 

@@ -2,7 +2,8 @@ const mongoose = require("mongoose");
 
 const ingredientSchema = new mongoose.Schema({
     name: {type: String, required: true, trim: true},
-    measure: {type: String, trim: true, default: ""}
+    measure: {type: String, trim: true, default: ""},
+    checked: { type: Boolean, default: false }
 }, {_id: false}
 );
 

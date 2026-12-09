@@ -450,14 +450,23 @@ footer a:hover {
 }
 
 .ingredient-list li {
-  padding: 6px 0; 
-  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.ingredient-list li:has(input[name="checked"]:checked) {
+  text-decoration: line-through;
+  opacity: .5;
 }
 
 .ingredient-list .check { 
   display: inline-block; 
   width: 1.4em; 
 }
+
+
 
 
 .ingredient-list .have { 
@@ -492,5 +501,98 @@ footer a:hover {
 
 .delete-button:hover {
   background-color: #c0392b;
+  color: white;
+}
+
+
+.recipe-actions {
+  display: flex;
+  gap: 12px; 
+  margin-top: 32px;
+}
+
+.edit-button {
+  padding: 8px 16px;
+  border: 2px solid #555;
+  border-radius: 50px;
+  color: #555;
+  text-decoration: none;
+}
+
+
+.edit-button:hover {
+  background-color: #555;
+  color: white;
+}
+
+.ingredient-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.ingredient-check input {
+  width: 1.1em;
+  height: 1.1em;
+  accent-color:#2e7d32;
+}
+
+.ingredient-list li:has(input:checked) {
+  text-decoration: line-through;
+  opacity: .5;
+}
+
+.list-button {
+  padding: 3px 10px;
+  border: 1.5px solid #c77700;
+  border-radius: 50px;
+  background-color: transparent;
+  color: #c77700;
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.list-button:hover { 
+  background-color: #c77700; 
+  color: white; 
+}
+
+.on-list { 
+  font-size: .8rem; 
+  color: #888; 
+  white-space: nowrap; 
+}
+
+
+.pantry-check { 
+  cursor: default; 
+}
+
+.list-button {
+  padding: 3px 10px;
+  border: 1.5px solid #c77700;
+  border-radius: 50px;
+  background-color: transparent;
+  color: #c77700;
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.button {
+  padding: 8px 16px;
+  border: 2px solid #2e7d32;
+  border-radius: 50px;
+  color: #2e7d32;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.button:hover {
+  background-color: #2e7d32;
   color: white;
 }
