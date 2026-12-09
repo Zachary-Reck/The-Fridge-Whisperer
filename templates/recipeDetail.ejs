@@ -1,0 +1,46 @@
+<%- include("partials/header") %>
+
+<main class="page recipe-detail">
+    <a href="/recipes" class="back-link">&larr; Back to Recipes</a>
+    <div class="recipe-top">
+        <% if(recipe.imageUrl){ %>
+            <img src="<%= recipe.imageUrl %>" alt="<%= recipe.title %>" class="recipe-photo">
+        <% } %>
+
+        <div>
+            <h1><%= recipe.title %></h1>
+            <span class="badge badge-<%= recipe.source %>"><%= recipe.source %></span>
+
+            <h2>Ingredients</h2>
+            <p class="hint">You have <%= haveCount %> of <%= ingredients.length %> in your pantry</p>
+            <ul class="ingredient-list">
+                <% ingredients.forEach(ing => { %>
+                    <li class="<%= ing.inPantry ? 'have' : 'need' %>">
+                        <span class="check"><%- ing.inPantry ? '&#10003;' : '&#9675;' %></span>
+                        <% if (ing.measure) { %><strong><%= ing.measure %></strong><% } %>
+                        <%= ing.name %>
+                    </li>
+                <% }) %>
+            </ul>
+        </div>
+    </div>
+
+    <% if(recipe.instructions) { %>
+        <h2>Instructions</h2>
+        <p class="instructions"><%= recipe.instructions %></p>
+    <% } %>
+
+    <% if (recipe.notes) { %>
+        <h2>Notes</h2>
+        <p class="instructions"><%= recipe.notes %></p>
+    <% } %>
+
+    <form action="/recipes/<%= recipe._id %>/delete" method="POST"
+        onsubmit="return confirm('Delete this recipe? This can\'t be undone.');" class="inline-form">
+        <button type="submit" class="delete-button">Delete recipe</button>
+    </form>
+</main>
+
+
+
+<%- include("partials/footer") %>

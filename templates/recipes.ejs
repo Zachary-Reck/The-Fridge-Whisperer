@@ -1,0 +1,28 @@
+<%- include("partials/header") %>
+
+<main class="page">
+    <div class="page-heading">
+        <h1>Your Cookbook</h1>
+        <a href="/recipes/new" class="button">+ Add a recipe</a>
+    </div>
+
+    <% if(recipes.length === 0){ %>
+        <p class="empty">Your cookbook is empty.</p>
+    <% }else{ %>
+        <div class="recipe-grid">
+            <% recipes.forEach(recipe => { %>
+                <a href="/recipes/<%= recipe._id %>" class="recipe-card">
+                    <% if (recipe.imageUrl) { %>
+                        <img src="<%= recipe.imageUrl %>" alt="<%= recipe.title %>">
+                    <% }else{ %>
+                        <div class="recipe-card-placeholder">🍽</div>
+                    <% } %>
+                    <span class="recipe-card-title"><%= recipe.title %></span>
+                    <span class="badge badge-<%= recipe.source %>"><%= recipe.source %></span>
+                </a>
+            <% }) %>
+        </div>
+    <% } %>
+</main>
+
+<%- include("partials/footer") %>

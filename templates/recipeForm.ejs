@@ -1,0 +1,45 @@
+<%- include("partials/header") %>
+
+<main class="page">
+    <h1><%= heading %></h1>
+
+    <% if(error){ %>
+        <p class="form-error"><%= error %></p>
+    <% } %>
+
+    <form action="<%= action %>" method="POST" class="recipe-form">
+        <label>
+            Title
+            <input type="text" name="title" value="<%= recipe.title || '' %>" required>
+        </label>
+
+
+        <label>
+            Image URL <span class="hint">(optional)</span>
+            <input type="url" name="imageUrl" value="<%= recipe.imageUrl || '' %>">
+        </label>
+
+        <label>
+            Ingredients <span class="hint">one per line, ex. "measure | ingredient", e.g. 2 cloves | Garlic</span>
+            <textarea name="ingredients" rows="8"><%= ingredientsText %></textarea> 
+        </label>
+
+        <label>
+            Instructions
+            <textarea name="instructions" rows="10"><%= recipe.instructions || '' %></textarea>
+        </label>
+
+        <label>
+            Notes <span class="hint">(optional)</span>
+            <textarea name="notes" rows="3"><%= recipe.notes || '' %></textarea>
+        </label>
+
+        <div class="form-actions">
+            <button type="submit" id="keep-button">Keep this one</button>
+            <a href="/recipes">Cancel</a>
+        </div>
+    </form>
+</main>
+
+
+<%- include("partials/footer") %>
