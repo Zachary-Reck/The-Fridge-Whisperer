@@ -5,9 +5,11 @@ const mongoose = require("mongoose");
 const path = require("path");
 const cookieParser = require("cookie-parser");
 const crypto = require("crypto");
-
+const cookRouter = require("./routes/cook");
 const pantryRouter = require("./routes/pantry");
 const recipesRouter = require("./routes/recipes");
+const shoppingRouter = require("./routes/shopping");
+const importRouter = require("./routes/import");
 
 const app = express();
 app.set("view engine", "ejs");
@@ -55,12 +57,10 @@ app.get("/", (req, res)=>{
 
 
 app.use("/pantry", pantryRouter);
-
 app.use("/recipes", recipesRouter);
-
-
-
-
+app.use("/shopping-list", shoppingRouter);
+app.use("/cook", cookRouter);
+app.use("/import", importRouter);
 
 
 

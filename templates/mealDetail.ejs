@@ -1,0 +1,65 @@
+<%- include("partials/header") %>
+
+<main class="page recipe-detail">
+    <a href="/cook" class="back-link">&larr; Back to what you can make</a>
+
+
+    <% if(added){ %>
+        <p class="flash">Added <%= added %> item<%= added === "1" ? "" : "s" %> to your <a href="/shopping-list">shopping list</a>.</p>
+    <% } %>
+
+    <div class="recipe-top">
+        <img src="<%= meal.imageUrl %>" alt="<%= meal.title %>" class="recipe-photo">
+
+        <div>
+            <h1><%= meal.title %></h1>
+            <p class="hint"><%= [meal.area, meal.category].filter(Boolean).join(" · ") %></p>
+            <h2>Ingredients</h2>
+                <p class="missing-hint">
+                    <% if(missingCount === 0){ %>
+                        You have everything you need.
+                    <% }else{ %>
+                        Missing <%= missingCount %> Ingredients
+                    <% } %>
+                </p>
+            <ul class="ingredient-list">
+                <% ingredients.forEach(ing => { %>
+                    <li class="status-<%= ing.status %>">
+                        <span>
+                            <% if(ing.measure){ %><strong><%= ing.measure %></strong><% } %>
+                            <%= ing.name %>
+                        </span>
+                        <% if(ing.status === "staple"){ %>
+                            <span class="hint">staple</span>
+                        <% }else if(ing.status === "need" && ing.onList){ %>
+                            <span class="on-list">On your list</span>
+                        <% } %>
+                    </li>
+                <% }) %>
+            </ul>
+            <div class="recipe-actions">
+                <% if(saved){ %>
+                    <a href="/recipes/<%= saved._id %>" class="edit-button">In your recipes &rarr;</a>
+                <% }else{ %>
+                    <form action="/cook/meal/<%= meal.mealId %>/save" method="POST">
+                        <button type="submit" class="button">Save to my recipes</button>
+                    </form>
+                <% } %>
+
+                <% if(notOnList > 0){ %>
+                    <form action="/cook/meal/<%= meal.mealId %>/fetch-missing" method="POST">
+                        <button type="submit" class="button button-orange">Add missing to shopping list </button>
+                    </form>
+                <% } %>
+            </div>
+        </div>
+    </div>
+    <h2>Instructions</h2>
+    <p class="instructions"><%= meal.instructions %></p>
+
+    <% if(meal.youtubeUrl){ %>
+        <p><a href="<%= meal.youtubeUrl %>" target="_blank" rel="noopener">Watch it on YouTube &rarr;</a></p>
+    <% } %>
+</main>
+
+<%- include("partials/footer") %>

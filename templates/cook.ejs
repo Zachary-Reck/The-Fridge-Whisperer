@@ -1,0 +1,52 @@
+<%- include("partials/header") %>
+
+
+<main class="page">
+    <h1>What can I make?</h1>
+
+    <% if(pantryEmpty){ %>
+        <p class="empty">Your pantry is empty. <a href="/pantry">Stock it up</a>and come back.</p>
+    <% }else if(ready.length === 0 && almost.length === 0){ %>
+        <p class="empty">Try adding more ingredients to your <a href="/pantry">pantry</a>.</p>
+    <% }else{ %>
+        <% if(ready.length > 0){ %>
+            <h2>Ready to cook</h2>
+            <div class="recipe-grid">
+                <% ready.forEach(s => { %>
+                    <a href="/cook/meal/<%= s.meal.mealId %>" class="recipe-card">
+                        <img src="<%= s.meal.imageUrl %>/preview" alt="<%= s.meal.title %>">
+                        <span class="recipe-card-title"><%= s.meal.title %></span>
+                        <span class="match match-ready">You have everything</span>
+                    </a>
+                <% }) %>
+            </div>
+        <% } %>
+
+
+        <% if(almost.length > 0){ %>
+            <h2>Almost there</h2>
+            <div class="recipe-grid">
+                <% almost.forEach(s => { %>
+                    <a href="/cook/meal/<%= s.meal.mealId %>" class="recipe-card">
+                        <img src="<%= s.meal.imageUrl %>/preview" alt="<%= s.meal.title %>">
+                        <span class="recipe-card-title"><%= s.meal.title %></span>
+                        <span class="match match-almost"> Missing <%= s.missing.length %>:
+                            <%= s.missing.map(ing => ing.name).join(", ") %>
+                        </span>
+                    </a>
+                <% }) %>
+            </div>
+        <% } %>
+    <% } %>
+
+    <% if(!pantryEmpty && remaining > 0){ %>
+        <div class="load-more">
+            <!-- <p class="hint"><%= remaining %> more meals use your ingredients.</p> -->
+            <a href="/cook" class="button" onclick="this.textContent = 'Checking…'">
+                Load more recipes
+            </a>
+        </div>
+    <% } %>
+</main>
+
+<%- include("partials/footer") %>

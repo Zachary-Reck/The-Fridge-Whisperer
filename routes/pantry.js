@@ -3,27 +3,11 @@ const router = express.Router();
 const Ingredient = require("../models/Ingredient");
 const PantryItem = require("../models/PantryItem");
 const mongoose = require("mongoose");
+const { ensureIngredientCache } = require("../helpers/mealdb");
 
 const SEVEN_DAYS = 1000 * 60 * 60 * 24 * 7;
 
-async function ensureIngredientCache(){
-    const newest = await Ingredient.findOne().sort({cachedAt: -1});
-     if (newest && Date.now() - newest.cachedAt < SEVEN_DAYS){
-        return;
-    }
 
-    const response = await fetch("https://www.themealdb.com/api/json/v1/1/list.php?i=list");
-    const data = await response.json();
-    const docs = data.meals.map(m => ({
-        mealDbId: m.idIngredient,
-        name: m.strIngredient,
-        imageUrl: m.strThumb ? m.strThumb.replace(".png", "-small.png") : null,
-        cachedAt: new Date()
-    }));
-    await Ingredient.deleteMany({});
-    await Ingredient.insertMany(docs);
-    console.log(`Cached ${docs.length} ingredients from TheMealDB`);
-}
 
 function escapeRegex(text){
     return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
