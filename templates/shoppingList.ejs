@@ -1,0 +1,55 @@
+<%- include("partials/header") %>
+
+<main class="page">
+    <h1>Shopping List</h1>
+
+    <form action="/shopping-list" method="POST" class="quick-add">
+        <input type="text" name="measure" placeholder="1 carton">
+        <input type="text" name="name" placeholder="Milk" required>
+        <button type="submit" class="button">+ Add</button>
+    </form>
+
+    <% if(total === 0){ %>
+        <p class="empty">Nothing to fetch. Your fridge is ready.</p>
+    <% }else{ %>
+        <% groups.forEach(group => { %>
+            <section class="list-group">
+                <h2><%= group.title %></h2>
+                <ul class="shopping-items">
+                    <% group.items.forEach(item => { %>
+                        <li id="item-<%= item._id %>">
+                            <form action="/shopping-list/<%= item._id %>/check" method="POST">
+                                <label class="ingredient-check">
+                                    <input type="checkbox" name="checked" <%= item.checked ? 'checked' : '' %>
+                                           onchange="this.form.submit()">
+                                    <span>
+                                        <% if(item.measure){ %>
+                                            <strong><%= item.measure %></strong>
+                                        <% } %>
+                                        <%= item.name %>
+                                    </span>
+                                </label>
+                            </form>
+
+                            <form action="/shopping-list/<%= item._id %>/delete" method="POST">
+                                <button type="submit" class="remove-x" title="Remove">&times;</button>
+                            </form>
+                        </li>
+                    <% }) %>
+                </ul>
+            </section>
+        <% }) %>
+        <% if (checkedCount > 0) { %>
+            <div class="recipe-actions">
+                <form action="/shopping-list/to-pantry" method="POST">
+                    <button type="submit" class="button">Put <%= checkedCount %> away in pantry</button>
+                </form>
+                <form action="/shopping-list/clear-checked" method="POST">
+                    <button type="submit" class="delete-button">Clear checked</button>
+                </form>
+            </div>
+        <% } %>
+    <% } %>
+</main>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,18 @@
+<%- include("partials/header") %>
+
+<main class="page">
+    <h1>Add a recipe to your collection</h1>
+    <p class="hint">Paste a link to a recipe from a cooking site.</p>
+
+    <% if(error){ %>
+        <p class="form-error"><%= error %></p>
+    <% } %>
+
+    <form action="/import" method="POST" class="quick-add"
+          onsubmit="this.querySelector('button').textContent = 'Reading…'">
+        <input type="url" name="url" value="<%= url %>" placeholder="https://www.example.com/best-lasagna" required>
+        <button type="submit" class="button">Import</button>
+    </form>
+</main>
+
+<%- include("partials/footer") %>

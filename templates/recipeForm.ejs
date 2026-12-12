@@ -8,6 +8,12 @@
     <% } %>
 
     <form action="<%= action %>" method="POST" class="recipe-form">
+
+        <% if(recipe.sourceUrl){ %>
+            <input type="hidden" name="sourceUrl" value="<%= recipe.sourceUrl %>">
+            <p class="hint">Imported from <a href="<%= recipe.sourceUrl %>" target="_blank" rel="noopener"><%= recipe.sourceUrl %></a></p>
+        <% } %>
+
         <label>
             Title
             <input type="text" name="title" value="<%= recipe.title || '' %>" required>

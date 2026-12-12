@@ -3,21 +3,8 @@ const router = express.Router();
 const Recipe = require("../models/Recipe");
 const mongoose = require("mongoose");
 const PantryItem = require("../models/PantryItem");
-
-function parseIngredients(text){
-    return (text || "").split("\n").map(line => line.trim()).filter(line => line !== "")
-        .map(line => {
-            if(line.includes("|")){
-                const [measure, name] = line.split("|").map(part => part.trim());
-                return {measure, name};
-            }
-            return {measure: "", name: line};
-        }).filter(ing => ing.name);
-}
-
-function ingredientsToText(ingredients){
-    return ingredients.map(ing => ing.measure ? `${ing.measure} | ${ing.name}` : ing.name).join("\n");
-}
+const ShoppingItem = require("../models/ShoppingItem");
+const {parseIngredients, ingredientsToText} = require("../helpers/text");
 
 router.get("/", async (req, res) => {
     const recipes = await Recipe.find({owner: req.fridgeId}).sort({createdAt: -1});
@@ -71,7 +58,8 @@ router.post("/", async (req, res) => {
 
 
 router.get("/:id", async (req, res) => {
-
+    const listItems = await ShoppingItem.find({ owner: req.fridgeId });
+    const listNames = new Set(listItems.map(item => item.name.toLowerCase()));
     if(!mongoose.isValidObjectId(req.params.id)){
         return res.status(404).send("Recipe not found");
     }
@@ -84,6 +72,7 @@ router.get("/:id", async (req, res) => {
     const pantryItems = await PantryItem.find({owner: req.fridgeId});
     const pantryNames = new Set(pantryItems.map(item => item.name.toLowerCase()));
     const ingredients = recipe.ingredients.map(ing => ({
+        onList: listNames.has(ing.name.toLowerCase()),
         checked: ing.checked,
         measure: ing.measure,
         name: ing.name,
@@ -120,6 +109,7 @@ router.get("/:id/edit", async (req, res) => {
         action: `/recipes/${recipe._id}`,
         cancelUrl: `/recipes/${recipe._id}`,
         recipe,
+        isStaple: STAPLES.has(ing.name.toLowerCase()),
         ingredientsText: ingredientsToText(recipe.ingredients),
         error: null
     });
