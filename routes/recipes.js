@@ -109,7 +109,6 @@ router.get("/:id/edit", async (req, res) => {
         action: `/recipes/${recipe._id}`,
         cancelUrl: `/recipes/${recipe._id}`,
         recipe,
-        isStaple: STAPLES.has(ing.name.toLowerCase()),
         ingredientsText: ingredientsToText(recipe.ingredients),
         error: null
     });
